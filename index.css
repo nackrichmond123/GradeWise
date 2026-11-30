@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap'); */
 
 /* Demo */
 #cumulative-gpa{
@@ -12,15 +12,30 @@ nav{
 }
 
  
+#schools{
+    background: #3858d7;
+    border: none;
+    color: rgb(233, 227, 227);
+    font-size: 18px;
+    font-family: fantasy;
+    margin-left: -10%;
+}
 
-
+#schoolc:hover{
+    font-size: 19px;
+    color: rgb(175, 171, 171);
+}
 
 ul{
     display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 20px;
+    grid-template-columns: repeat(5,1fr);
+    gap: 5px;
     font-size: 18px;
-    margin-left: -8%;
+    /* margin-left: -1%; */
+}
+
+option{
+    /* background: blue; */
 }
 
 ul li{
@@ -39,8 +54,13 @@ ul li a:hover{
     color: rgb(175, 171, 171);
 }
 
-
+#burger-sign{
+    display: none;
+}
 /* Demo ends here... */
+
+
+
 :root {
     font-family: 'DM Sans', sans-serif;
     color: #17233c;
@@ -133,11 +153,11 @@ select {
 }
 
 .status-dot {
-    width: 10px;
-    height: 10px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     background: #47bf8a;
-    box-shadow: 0 0 0 3px #e1f6ed;
+    box-shadow: 0 0 0 0.5px #e1f6ed;
 }
 
 .intro {
@@ -585,15 +605,64 @@ footer {
     }
 }
 
-/* @media (max-width:541px) {
+@media (max-width:541px) {
+    /* Dealing with the huper links or Achor tags */
     ul{
         display: none;
+        position: fixed;
+        padding-bottom: 15px;
+        padding-top: 90px;
+        box-sizing: border-box;
+        margin-top: 55%;
+        margin-left: 63%;
+        background: rgb(215, 213, 213);
+        backdrop-filter: 0px 0px 10px gray;
+        width: 60%;
+        padding-left: 25px;
+        border-bottom-left-radius: 8px;
+        font-size: medium;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    #schools {
+        margin-left: -1%;
+        background: rgb(215, 213, 213);
+        font-size: medium;
+        color: rgb(39, 37, 37);
+    }
+
+    ul li{
+        margin-bottom: 25px;
+        list-style-type: circle;
+        
+    }
+
+    ul li a{
+        color: rgb(39, 37, 37);
+    }
+
+    #burger-sign{
+        display: block;
     }
 
     .Gradewise{
         font-size: 19px;
     }
-} */
+
+    nav{
+        padding: 8px;
+    }
+
+    .brand{
+        margin-left: 2%;
+    }
+
+    .status-dot{
+        width: 9px;
+        height: 9px;
+    }
+    
+}
 
 @media (max-width: 365px) {
     .course-labels,

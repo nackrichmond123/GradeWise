@@ -1,4 +1,4 @@
-// const gradePoints = {
+ // const gradePoints = {
 //     'A+': 4.0,
 //     'A': 4.0,
 //     'A-': 3.7,
@@ -13,6 +13,19 @@
 //     'D-': 0.7,
 //     'F': 0.0
 // };
+
+// Demo
+// Making the Burger sign or  button listern to onClick events to display or diappear when interacted.
+document.getElementById('burger-sign').addEventListener('click',()=>{
+   document.querySelector('ul').style.display = 'block'; 
+    
+});
+
+document.querySelector('body').addEventListener('',()=>{
+    //    document.querySelector('ul').style.display = 'none'; 
+});
+
+
 const gradePoints = {
     'A+': 5.0,
     'A': 4.5,
@@ -24,11 +37,6 @@ const gradePoints = {
     'D': 1.5,
     'F': 0.0
 };
-
-console.log(Object.values(gradePoints));
-
-
-
 
 const courseList = document.getElementById('course-list');
 const formMessage = document.getElementById('form-message');
