@@ -21,21 +21,23 @@ document.getElementById('burger-sign').addEventListener('click',()=>{
     
 });
 
-document.querySelector('body').addEventListener('',()=>{
-    //    document.querySelector('ul').style.display = 'none'; 
+document.querySelector('#closebtn').addEventListener('click',()=>{
+    document.querySelector('ul').style.display = 'none'; 
+    // console.log('were');
+    
 });
 
 
 const gradePoints = {
     'A+': 5.0,
-    'A': 4.5,
+    'A':  4.5,
     'B+': 4.0,
-    'B': 3.5,
+    'B':  3.5,
     'C+': 3.0,
-    'C': 2.5,
+    'C':  2.5,
     'D+': 2.0,
-    'D': 1.5,
-    'F': 0.0
+    'D':  1.5,
+    'F':  0.0
 };
 
 const courseList = document.getElementById('course-list');
@@ -99,19 +101,73 @@ function formatGpa(value) {
     return value.toFixed(2);
 }
 
+function createPreviousRecordRows() {
+    const previousFields = document.getElementById('previous-fields');
+
+    for (let semester = 1; semester <= 10; semester += 1) {
+        const row = document.createElement('div');
+        row.className = 'previous-record';
+        row.innerHTML = `
+            <label>
+                Semester ${semester} GPA
+                <span class="input-with-suffix">
+                    <input class="previous-gpa" type="number" min="0" max="5" step="0.01" placeholder="e.g. 4.45" inputmode="decimal">
+                    <span>/ 5.0</span>
+                </span>
+            </label>
+            <label>
+                Completed credits
+                <span class="input-with-suffix">
+                    <input class="previous-credits" type="number" min="0.01" step="0.01" placeholder="e.g. 30" inputmode="decimal">
+                    <span>credits</span>
+                </span>
+            </label>
+        `;
+        previousFields.appendChild(row);
+    }
+}
+
+function readPreviousRecords() {
+    const records = [];
+    let hasPartialRecord = false;
+    let hasInvalidRecord = false;
+
+    document.querySelectorAll('.previous-record').forEach(row => {
+        const gpaInput = row.querySelector('.previous-gpa').value.trim();
+        const creditsInput = row.querySelector('.previous-credits').value.trim();
+        const hasGpa = gpaInput !== '';
+        const hasCredits = creditsInput !== '';
+
+        if (hasGpa !== hasCredits) {
+            hasPartialRecord = true;
+            return;
+        }
+        if (!hasGpa) {
+            return;
+        }
+
+        const gpa = Number(gpaInput);
+        const credits = Number(creditsInput);
+        if (!Number.isFinite(gpa) || gpa < 0 || gpa > 4 ||
+            !Number.isFinite(credits) || credits <= 0) {
+            hasInvalidRecord = true;
+            return;
+        }
+
+        records.push({ gpa, credits });
+    });
+
+    return { records, hasPartialRecord, hasInvalidRecord };
+}
+
 function updateResults() {
     const { courses, hasInvalidCredits } = readCourseData();
     const semester = calculateAverage(courses);
-    const previousGpaInput = document.getElementById('previous-gpa').value.trim();
-    const previousCreditsInput = document.getElementById('previous-credits').value.trim();
-    const hasPreviousGpa = previousGpaInput !== '';
-    const hasPreviousCredits = previousCreditsInput !== '';
-    const previousGpa = Number(previousGpaInput);
-    const previousCredits = Number(previousCreditsInput);
-    const hasPartialPreviousRecord = hasPreviousGpa !== hasPreviousCredits;
-    const hasInvalidPreviousRecord = hasPreviousGpa && hasPreviousCredits &&
-        (!Number.isFinite(previousGpa) || previousGpa < 0 || previousGpa > 5 ||
-            !Number.isFinite(previousCredits) || previousCredits <= 0);
+    const {
+        records: previousRecords,
+        hasPartialRecord,
+        hasInvalidRecord
+    } = readPreviousRecords();
 
     document.getElementById('course-count').textContent =
         `${courseList.children.length} ${courseList.children.length === 1 ? 'course' : 'courses'}`;
@@ -120,10 +176,10 @@ function updateResults() {
     if (hasInvalidCredits) {
         errors.push('Enter a credit value greater than zero for each graded course.');
     }
-    if (hasPartialPreviousRecord) {
-        errors.push('Enter both your previous GPA and completed credits, or leave both blank.');
-    } else if (hasInvalidPreviousRecord) {
-        errors.push('Previous GPA must be between 0 and 4, and completed credits must be greater than zero.');
+    if (hasPartialRecord) {
+        errors.push('Enter both GPA and completed credits for each previous semester, or leave both blank.');
+    } else if (hasInvalidRecord) {
+        errors.push('Previous GPA must be between 0 and 5, and completed credits must be greater than zero.');
     }
     formMessage.textContent = errors.join(' ');
 
@@ -142,20 +198,20 @@ function updateResults() {
 
     const cumulativeValue = document.getElementById('cumulative-gpa');
     const cumulativeCaption = document.getElementById('cumulative-caption');
-    if (hasInvalidCredits || hasPartialPreviousRecord || hasInvalidPreviousRecord) {
+    if (hasInvalidCredits || hasPartialRecord || hasInvalidRecord) {
         cumulativeValue.textContent = '—';
         cumulativeCaption.textContent = 'Check your course and previous record details';
         return;
     }
 
     const cumulativeCourses = courses.slice();
-    if (hasPreviousGpa && hasPreviousCredits) {
+    previousRecords.forEach(record => {
         cumulativeCourses.push({
             grade: 'previous',
-            credits: previousCredits,
-            qualityPoints: previousGpa * previousCredits
+            credits: record.credits,
+            qualityPoints: record.gpa * record.credits
         });
-    }
+    });
 
     const cumulativeCredits = cumulativeCourses.reduce((total, course) => total + course.credits, 0);
     if (cumulativeCredits === 0) {
@@ -191,8 +247,10 @@ courseList.addEventListener('click', event => {
     updateResults();
 });
 
-document.getElementById('previous-gpa').addEventListener('input', updateResults);
-document.getElementById('previous-credits').addEventListener('input', updateResults);
+document.getElementById('previous-fields').addEventListener('input', updateResults);
+document.getElementById('previous-fields').addEventListener('change', updateResults);
+
+createPreviousRecordRows();
 
 for (let index = 0; index < 3; index += 1) {
     courseList.appendChild(createCourseRow());

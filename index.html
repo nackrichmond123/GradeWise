@@ -18,6 +18,9 @@
             </a>
 
             <ul>
+                <!-- The Close sign to the Menu -->
+                <h1 id="closebtn" title="close menu">&times;</h1>
+
                 <li><a href="">Home</a></li>
 
                 
@@ -33,11 +36,13 @@
                 </li>
 
                 <li><a href="">Contact</a></li>
-                <li><a href="">Saves</a></li>
+                <!-- <li><a href="">Saves</a></li> -->
                 <li><a href="">About</a></li>
             </ul>
 
-            <span class="scale-note"><span class="status-dot"></span> 5.0 grading scale</span>
+            <div class="demo">
+                <span class="scale-note"><span class="status-dot"></span class="scale-details"> 5.0 grading scale</span>
+            </div>
 
             <button id="burger-sign">&#9776</button>
 
@@ -102,23 +107,8 @@
                 </span>
                 <span class="summary-arrow" aria-hidden="true">⌄</span>
             </summary>
-            <p class="previous-help">Enter your GPA and completed credits from previous semesters to include them in your cumulative GPA. Leave both blank if you’re starting fresh.</p>
-            <div class="previous-fields">
-                <label>
-                    Previous cumulative GPA
-                    <span class="input-with-suffix">
-                        <input id="previous-gpa" type="number" min="0" max="2" step="0.01" placeholder="e.g. 4.45" inputmode="decimal">
-                        <span>/ 4.0</span>
-                    </span>
-                </label>
-                <label>
-                    Completed credits
-                    <span class="input-with-suffix">
-                        <input id="previous-credits" type="number" min="0.01" step="0.01" placeholder="e.g. 30" inputmode="decimal">
-                        <span>credits</span>
-                    </span>
-                </label>
-            </div>
+            <p class="previous-help">Enter up to six previous semester GPAs and their completed credits. They will be included in your cumulative GPA.</p>
+            <div class="previous-fields" id="previous-fields"></div>
         </details>
 
         <footer>

@@ -8,6 +8,7 @@
 nav{
     /* margin-left: 5%; */
     background: #3858d7;
+    /* background-color: ; */
     padding-left: 30px;
 }
 
@@ -29,13 +30,9 @@ nav{
 ul{
     display: grid;
     grid-template-columns: repeat(5,1fr);
-    gap: 5px;
+    gap: 15px;
     font-size: 18px;
     /* margin-left: -1%; */
-}
-
-option{
-    /* background: blue; */
 }
 
 ul li{
@@ -56,6 +53,14 @@ ul li a:hover{
 
 #burger-sign{
     display: none;
+}
+
+#closebtn{
+    display: none;
+    margin-bottom: 50px;
+    color: red;
+    margin-left: -2%;
+    cursor: pointer;
 }
 /* Demo ends here... */
 
@@ -143,13 +148,17 @@ select {
     font-size: 17px;
 }
 
+.demo{
+    margin-right: 5%;
+}
+
 .scale-note {
     gap: 8px;
     /* color: #6f7e96; */
     color: #1b2944;
     font-size: 15px;
     font-weight: 600;
-    margin-right: 5%;
+    /* margin-right: -50%; */
 }
 
 .status-dot {
@@ -463,9 +472,15 @@ h2 {
 
 .previous-fields {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
     padding-bottom: 20px;
+}
+
+.previous-record {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 }
 
 .previous-fields label {
@@ -511,7 +526,7 @@ footer {
     .Gradewise{
         font-size: 17px;
     }
-    
+
     .brand{
        margin-left: -3%; 
     }
@@ -523,6 +538,10 @@ footer {
 
     .scale-note{
         font-size: 13px;
+    }
+
+    #schools{
+        font-size: 15px;
     }
 }
 
@@ -613,7 +632,7 @@ footer {
         padding-bottom: 15px;
         padding-top: 90px;
         box-sizing: border-box;
-        margin-top: 55%;
+        margin-top: 50%;
         margin-left: 63%;
         background: rgb(215, 213, 213);
         backdrop-filter: 0px 0px 10px gray;
@@ -660,6 +679,10 @@ footer {
     .status-dot{
         width: 9px;
         height: 9px;
+    }
+
+    #closebtn{
+    display: block;
     }
     
 }
