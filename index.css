@@ -472,7 +472,7 @@ h2 {
 
 .previous-fields {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 12px 14px;
     padding-bottom: 20px;
 }
@@ -623,6 +623,7 @@ footer {
         gap: 11px;
     }
 }
+
 
 @media (max-width:541px) {
     /* Dealing with the huper links or Achor tags */
