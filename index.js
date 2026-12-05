@@ -180,7 +180,8 @@ function renderService(GPA_max_range) {
     function createPreviousRecordRows() {
         const previousFields = document.getElementById('previous-fields');
 
-        for (let semester = 1; semester <= 10; semester += 1) {
+        function addPreviousRecordRow() {
+            const semester = previousFields.querySelectorAll('.previous-record').length + 1;
             const row = document.createElement('div');
             row.className = 'previous-record';
             row.innerHTML = `
@@ -199,8 +200,27 @@ function renderService(GPA_max_range) {
                     </span>
                 </label>
             `;
-            previousFields.appendChild(row);
+            previousFields.insertBefore(row, addPreviousRecordButton);
         }
+
+        const addPreviousRecordButton = document.createElement('button');
+        addPreviousRecordButton.type = 'button';
+        addPreviousRecordButton.className = 'add-course-button';
+        addPreviousRecordButton.innerHTML = '<span aria-hidden="true">+</span> Add a previous semester';
+        addPreviousRecordButton.addEventListener('click', () => {
+            if (previousFields.querySelectorAll('.previous-record').length >= 10) {
+                return;
+            }
+
+            addPreviousRecordRow();
+            addPreviousRecordButton.hidden =
+                previousFields.querySelectorAll('.previous-record').length >= 10;
+            updateResults();
+            previousFields.querySelector('.previous-record:last-of-type .previous-gpa').focus();
+        });
+
+        previousFields.appendChild(addPreviousRecordButton);
+        addPreviousRecordRow();
     }
 
     function readPreviousRecords() {
