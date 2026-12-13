@@ -16,9 +16,14 @@
 
 // Demo
 // Making the Burger sign or  button listern to onClick events to display or diappear when interacted.
+
+// console.log(localStorage.getItem('range'));
+
+
+
+
 document.getElementById('burger-sign').addEventListener('click',()=>{
    document.querySelector('ul').style.display = 'block'; 
-    
 });
 
 document.querySelector('#closebtn').addEventListener('click',()=>{
@@ -61,7 +66,22 @@ const SchoolDetails = [
     },
     {
         id:'STU',
-        GPA_max_range: 30,
+        GPA_max_range: 5,
+        gradeScale:{
+            'A+': 5.0,
+            'A':  4.5,
+            'B+': 4.0,
+            'B':  3.5,
+            'C+': 3.0,
+            'C':  2.5,
+            'D+': 2.0,
+            'D':  1.5,
+            'F':  0.0
+        }
+    },
+    {
+        id:'none',
+        GPA_max_range: 5,
         gradeScale:{
             'A+': 5.0,
             'A':  4.5,
@@ -76,45 +96,37 @@ const SchoolDetails = [
     }
 ]
 
+
 const select = document.querySelector('#schools')
+const defaultSchool = SchoolDetails.find(school => school.id === 'none');
+const updateSchool = renderService(defaultSchool.GPA_max_range, defaultSchool.gradeScale);
 
-let specificSchool = '';
-select.addEventListener('change',(e)=>{
-    SchoolDetails.forEach((e)=>{
-        let Value = select.value;
-        // console.log(Value);
-        
-        // console.log(e.id);
-        
-        if (e.id === Value) {
-            specificSchool = e;
-
-            renderService(specificSchool.GPA_max_range);
-            console.log(specificSchool.GPA_max_range);
-            console.log(specificSchool.gradeScale);
-        }
-
-    })
-
-})
+select.addEventListener('change', () => {
+    const selectedSchool = SchoolDetails.find(school => school.id === select.value) || defaultSchool;
+    updateSchool(selectedSchool);
+});
     
 // GPA_max_range
 // ,gradePoints
-function renderService(GPA_max_range) {
-    gradePoints = {
-        'A+': 5.0,
-        'A':  4.5,
-        'B+': 4.0,
-        'B':  3.5,
-        'C+': 3.0,
-        'C':  2.5,
-        'D+': 2.0,
-        'D':  1.5,
-        'F':  0.0
-    };
+function renderService(initialGpaMaxRange, initialGradePoints) {
+    // a = {
+    //     // 'A+': 5.0,
+    //     // 'A':  4.5,
+    //     // 'B+': 4.0,
+    //     // 'B':  3.5,
+    //     // 'C+': 3.0,
+    //     // 'C':  2.5,
+    //     // 'D+': 2.0,
+    //     // 'D':  1.5,
+    //     // 'F':  0.0
+    // };
 
     const courseList = document.getElementById('course-list');
     const formMessage = document.getElementById('form-message');
+    const previousFields = document.getElementById('previous-fields');
+    const scaleValue = document.getElementById('scale-value');
+    let GPA_max_range = initialGpaMaxRange;
+    let gradePoints = initialGradePoints;
     let nextCourseNumber = 1;
 
     function createCourseRow() {
@@ -178,8 +190,6 @@ function renderService(GPA_max_range) {
     }
 
     function createPreviousRecordRows() {
-        const previousFields = document.getElementById('previous-fields');
-
         function addPreviousRecordRow() {
             const semester = previousFields.querySelectorAll('.previous-record').length + 1;
             const row = document.createElement('div');
@@ -188,8 +198,8 @@ function renderService(GPA_max_range) {
                 <label>
                     Semester ${semester} GPA
                     <span class="input-with-suffix">
-                        <input class="previous-gpa" type="number" min="0" max="5" step="0.01" placeholder="e.g. 3.45" inputmode="decimal">
-                        <span>/ 5.0</span>
+                        <input class="previous-gpa" type="number" min="0" max="${GPA_max_range}" step="0.01" placeholder="e.g. 3.45" inputmode="decimal">
+                        <span>/ ${GPA_max_range}</span>
                     </span>
                 </label>
                 <label>
@@ -275,7 +285,7 @@ function renderService(GPA_max_range) {
         if (hasPartialRecord) {
             errors.push('Enter both GPA and completed credits for each previous semester, or leave both blank.');
         } else if (hasInvalidRecord) {
-            errors.push('Previous GPA must be between 0 and 5, and completed credits must be greater than zero.');
+            errors.push(`Previous GPA must be between 0 and ${GPA_max_range}, and completed credits must be greater than zero.`);
         }
         formMessage.textContent = errors.join(' ');
 
@@ -325,7 +335,7 @@ function renderService(GPA_max_range) {
     }
 
     document.getElementById('add-course').addEventListener('click', () => {
-        courseList.appendChild(createCourseRow());
+         courseList.appendChild(createCourseRow());
         updateResults();
         courseList.lastElementChild.querySelector('.course-name').focus();
     });
@@ -348,11 +358,21 @@ function renderService(GPA_max_range) {
 
     createPreviousRecordRows();
 
-    for (let index = 0; index < 3; index += 1) {
-        courseList.appendChild(createCourseRow());
-    }
+    courseList.appendChild(createCourseRow());
     updateResults();
- 
+
+    return function updateSchool(school) {
+        GPA_max_range = school.GPA_max_range;
+        gradePoints = school.gradeScale;
+        nextCourseNumber = 1;
+        courseList.replaceChildren();
+        previousFields.replaceChildren();
+        formMessage.textContent = '';
+        scaleValue.textContent = GPA_max_range;
+        createPreviousRecordRows();
+        courseList.appendChild(createCourseRow());
+        updateResults();
+    };
 }
 
        
