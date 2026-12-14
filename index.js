@@ -109,17 +109,6 @@ select.addEventListener('change', () => {
 // GPA_max_range
 // ,gradePoints
 function renderService(initialGpaMaxRange, initialGradePoints) {
-    // a = {
-    //     // 'A+': 5.0,
-    //     // 'A':  4.5,
-    //     // 'B+': 4.0,
-    //     // 'B':  3.5,
-    //     // 'C+': 3.0,
-    //     // 'C':  2.5,
-    //     // 'D+': 2.0,
-    //     // 'D':  1.5,
-    //     // 'F':  0.0
-    // };
 
     const courseList = document.getElementById('course-list');
     const formMessage = document.getElementById('form-message');
