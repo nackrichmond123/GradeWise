@@ -62,6 +62,16 @@ ul li a:hover{
     margin-left: -2%;
     cursor: pointer;
 }
+
+
+#gpa{
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* .panel previous-panel{
+
+} */
 /* Demo ends here... */
 
 
@@ -170,7 +180,7 @@ select {
 }
 
 .intro {
-    padding: 56px 0 28px;
+    padding: 16px 0 28px;
     text-align: center;
 }
 
@@ -567,6 +577,7 @@ h2 {
     border: 1px solid rgba(226, 231, 240, 0.9);
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.75);
+    background: black;
 }
 
 .footer-brand {
@@ -583,7 +594,7 @@ h2 {
     place-items: center;
     border-radius: 10px;
     background: #4667e8;
-    color: #fff;
+    color: whitesmoke;
     font-family: Manrope, sans-serif;
     font-size: 16px;
     font-weight: 800;
@@ -591,7 +602,7 @@ h2 {
 
 .footer-brand strong {
     display: block;
-    color: #17233c;
+    color: whitesmoke;
     font-family: Manrope, sans-serif;
     font-size: 15px;
 }
@@ -601,17 +612,21 @@ h2 {
     margin: 0;
 }
 
+.footer-legal{
+    margin-left: 12%;
+}
+
 .footer-brand p {
-    margin-top: 2px;
-    color: #98a3b4;
-    font-size: 11px;
+    margin-top: 5px;
+    color: gray;
+    font-size: 12px;
 }
 
 .footer-heading {
     margin: 0 0 10px;
-    color: #4d5d76;
+    color:  whitesmoke;
     font-family: Manrope, sans-serif;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     letter-spacing: 0;
 }
@@ -631,7 +646,7 @@ h2 {
 .privacy-statement summary,
 .terms-statement summary {
     cursor: pointer;
-    list-style: none;
+    /* list-style: none; */
 }
 
 .privacy-statement summary::-webkit-details-marker,
@@ -640,13 +655,24 @@ h2 {
 }
 
 .privacy-statement summary strong {
-    color: #4d5d76;
+    color: gray;
+    font-size: 12px;
 }
 
 .terms-statement summary {
-    color: #4d5d76;
+    color: gray;
     font-weight: 700;
+    font-size: 12px;
 }
+
+.privacy-statement summary strong:hover{
+    color: blue;
+}
+
+.terms-statement summary:hover{
+    color: blue;
+}
+
 
 .privacy-statement p,
 .terms-statement p {
@@ -681,8 +707,8 @@ h2 {
     align-items: center;
     gap: 7px;
     margin-bottom: 7px;
-    color: #64728a;
-    font-size: 12px;
+    color: gray;
+    font-size: 13px;
     line-height: 1.6;
     text-decoration: none;
     transition: color 150ms ease;
@@ -720,7 +746,7 @@ h2 {
     padding-top: 12px;
     border-top: 1px solid #edf0f5;
     color: #98a3b4;
-    font-size: 11px;
+    font-size: 13px;
     text-align: center;
 }
 
@@ -827,12 +853,17 @@ h2 {
 
     .site-footer {
         grid-template-columns: 1fr;
-        gap: 13px;
+        gap: 20px;
         padding: 16px;
+    }
+
+    .footer-legal{
+        margin-left: 0%;
     }
 
     .footer-heading {
         margin-bottom: 7px;
+        
     }
 }
 

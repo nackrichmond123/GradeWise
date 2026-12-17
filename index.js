@@ -1,26 +1,3 @@
- // const gradePoints = {
-//     'A+': 4.0,
-//     'A': 4.0,
-//     'A-': 3.7,
-//     'B+': 3.3,
-//     'B': 3.0,
-//     'B-': 2.7,
-//     'C+': 2.3,
-//     'C': 2.0,
-//     'C-': 1.7,
-//     'D+': 1.3,
-//     'D': 1.0,
-//     'D-': 0.7,
-//     'F': 0.0
-// };
-
-// Demo
-// Making the Burger sign or  button listern to onClick events to display or diappear when interacted.
-
-// console.log(localStorage.getItem('range'));
-
-
-
 
 document.getElementById('burger-sign').addEventListener('click',()=>{
    document.querySelector('ul').style.display = 'block'; 
@@ -36,7 +13,7 @@ document.querySelector('#closebtn').addEventListener('click',()=>{
 const SchoolDetails = [
     {
         id:'KNUST',
-        GPA_max_range: 10,
+        GPA_max_range: 7,
         gradeScale:{
             'A+': 4.0,
             'A': 4.0,
@@ -55,7 +32,7 @@ const SchoolDetails = [
     },
     {
         id:'ATU',
-        GPA_max_range: 20,
+        GPA_max_range: 8,
         gradeScale:{
             'A+': 4.0,
             'A': 4.0,
@@ -81,7 +58,7 @@ const SchoolDetails = [
     },
     {
         id:'none',
-        GPA_max_range: 5,
+        GPA_max_range: 9,
         gradeScale:{
             'A+': 5.0,
             'A':  4.5,
@@ -93,7 +70,15 @@ const SchoolDetails = [
             'D':  1.5,
             'F':  0.0
         }
-    }
+    },
+    {
+        id:'UG',
+        GPA_max_range: 3,
+        gradeScale:{
+            'A+': 4.0,
+
+        }
+    },
 ]
 
 
@@ -122,7 +107,7 @@ function renderService(initialGpaMaxRange, initialGradePoints) {
         const row = document.createElement('div');
         row.className = 'course-row';
         row.innerHTML = `
-            <input type="text" class="course-name" aria-label="Course name" placeholder="e.g. Biology">
+            <input type="text" class="course-name" aria-label="Course name" placeholder="e.g. Critical Thinking">
             <select class="course-grade" aria-label="Course grade">
                 <option value="">Grade</option>
                 ${Object.keys(gradePoints).map(grade => `<option value="${grade}">${grade}</option>`).join('')}
@@ -357,7 +342,7 @@ function renderService(initialGpaMaxRange, initialGradePoints) {
         courseList.replaceChildren();
         previousFields.replaceChildren();
         formMessage.textContent = '';
-        scaleValue.textContent = GPA_max_range;
+        scaleValue.textContent = GPA_max_range + '.0';
         createPreviousRecordRows();
         courseList.appendChild(createCourseRow());
         updateResults();
