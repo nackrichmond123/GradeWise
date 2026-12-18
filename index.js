@@ -312,7 +312,11 @@ function renderService(initialGpaMaxRange, initialGradePoints) {
          courseList.appendChild(createCourseRow());
         updateResults();
         courseList.lastElementChild.querySelector('.course-name').focus();
+        // console.log(courseList.dataset);
     });
+
+    
+    
 
     // Here is where most of the Events are listened and interated
     courseList.addEventListener('input', updateResults );
