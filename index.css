@@ -1,5 +1,81 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
+/* Demo */
+#cumulative-gpa{
+    color: #47bf8a;
+}
+
+nav{
+    /* margin-left: 5%; */
+    background: #3858d7;
+    /* background-color: ; */
+    padding-left: 30px;
+}
+
+ 
+#schools{
+    background: #3858d7;
+    border: none;
+    color: rgb(233, 227, 227);
+    font-size: 18px;
+    font-family: fantasy;
+    margin-left: -10%;
+}
+
+#schoolc:hover{
+    font-size: 19px;
+    color: rgb(175, 171, 171);
+}
+
+ul{
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 15px;
+    font-size: 18px;
+    /* margin-left: -1%; */
+}
+
+ul li{
+    list-style: none;
+}
+
+ul li a{
+    text-decoration: none;
+    color: rgb(233, 227, 227);
+    /* font-weight: bold; */
+    font-family: fantasy;
+}
+
+ul li a:hover{
+    font-size: 19px;
+    color: rgb(175, 171, 171);
+}
+
+#burger-sign{
+    display: none;
+}
+
+#closebtn{
+    display: none;
+    margin-bottom: 50px;
+    color: red;
+    margin-left: -2%;
+    cursor: pointer;
+}
+
+
+#gpa{
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* .panel previous-panel{
+
+} */
+/* Demo ends here... */
+
+
+
 :root {
     font-family: 'DM Sans', sans-serif;
     color: #17233c;
@@ -56,8 +132,8 @@ select {
     align-items: center;
 }
 
-.topbar,
-.panel-heading {
+
+.topbar, .panel-heading {
     justify-content: space-between;
 }
 
@@ -82,23 +158,29 @@ select {
     font-size: 17px;
 }
 
+.demo{
+    margin-right: 5%;
+}
+
 .scale-note {
     gap: 8px;
-    color: #6f7e96;
-    font-size: 12px;
+    /* color: #6f7e96; */
+    color: #1b2944;
+    font-size: 15px;
     font-weight: 600;
+    /* margin-right: -50%; */
 }
 
 .status-dot {
-    width: 7px;
-    height: 7px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     background: #47bf8a;
-    box-shadow: 0 0 0 3px #e1f6ed;
+    box-shadow: 0 0 0 0.5px #e1f6ed;
 }
 
 .intro {
-    padding: 56px 0 28px;
+    padding: 16px 0 28px;
     text-align: center;
 }
 
@@ -137,6 +219,49 @@ h1 {
     line-height: 1.6;
 }
 
+.how-to-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 17px;
+    padding: 14px 16px;
+    border: 1px solid #dfe7ff;
+    border-radius: 12px;
+    background: #f0f4ff;
+    color: #63718a;
+}
+
+.how-to-icon {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: #4667e8;
+    color: #fff;
+    font-family: Manrope, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.how-to-alert h2 {
+    margin: 0 0 4px;
+    color: #344a8e;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+.how-to-alert p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.how-to-alert p + p {
+    margin-top: 4px;
+}
+
 .results {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -167,7 +292,7 @@ h1 {
 .result-heading {
     gap: 8px;
     color: #73819a;
-    font-size: 12px;
+    font-size: 15.5px;
     font-weight: 600;
 }
 
@@ -400,9 +525,15 @@ h2 {
 
 .previous-fields {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    grid-template-columns: 1fr;
+    gap: 12px 14px;
     padding-bottom: 20px;
+}
+
+.previous-record {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 }
 
 .previous-fields label {
@@ -436,12 +567,210 @@ h2 {
     font-weight: 500;
 }
 
-footer {
-    padding: 17px 3px 0;
-    color: #939eb0;
-    font-size: 10px;
+.site-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 18px;
+    padding: 18px 20px;
+    border: 1px solid rgba(226, 231, 240, 0.9);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.75);
+    background: black;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.footer-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 10px;
+    background: #4667e8;
+    color: whitesmoke;
+    font-family: Manrope, sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.footer-brand strong {
+    display: block;
+    color: whitesmoke;
+    font-family: Manrope, sans-serif;
+    font-size: 15px;
+}
+
+.footer-brand p,
+.footer-legal p {
+    margin: 0;
+}
+
+.footer-legal{
+    margin-left: 12%;
+}
+
+.footer-brand p {
+    margin-top: 5px;
+    color: gray;
+    font-size: 12px;
+}
+
+.footer-heading {
+    margin: 0 0 10px;
+    color:  whitesmoke;
+    font-family: Manrope, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.privacy-statement,
+.terms-statement {
+    color: #7d899c;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.privacy-statement,
+.terms-statement {
+    margin-bottom: 3px !important;
+}
+
+.privacy-statement summary,
+.terms-statement summary {
+    cursor: pointer;
+    /* list-style: none; */
+}
+
+.privacy-statement summary::-webkit-details-marker,
+.terms-statement summary::-webkit-details-marker {
+    display: none;
+}
+
+.privacy-statement summary strong {
+    color: gray;
+    font-size: 12px;
+}
+
+.terms-statement summary {
+    color: gray;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.privacy-statement summary strong:hover{
+    color: blue;
+}
+
+.terms-statement summary:hover{
+    color: blue;
+}
+
+
+.privacy-statement p,
+.terms-statement p {
+    max-width: 520px;
+    margin: 7px 0 0;
+    color: #7d899c;
+    font-size: 11.5px;
     line-height: 1.6;
+}
+
+.privacy-more {
+    margin-left: 5px;
+    color: #4667e8;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.whatsapp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 7px;
+    color: gray;
+    font-size: 13px;
+    line-height: 1.6;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.footer-contact-link:hover,
+.footer-contact-link:focus-visible {
+    color: #3858d7;
+    text-decoration: underline;
+}
+
+.whatsapp-link {
+    color: #31875c;
+}
+
+.whatsapp-link svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+.whatsapp-link:hover,
+.whatsapp-link:focus-visible {
+    color: #237247;
+}
+
+.footer-contact-link.whatsapp-link:hover,
+.footer-contact-link.whatsapp-link:focus-visible {
+    text-decoration: none;
+}
+
+.footer-copyright {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid #edf0f5;
+    color: #98a3b4;
+    font-size: 13px;
     text-align: center;
+}
+
+@media (max-width:670.21px) {
+    .Gradewise{
+        font-size: 17px;
+    }
+
+    .brand{
+       margin-left: -3%; 
+    }
+
+    ul{
+        gap: 10px;
+        font-size: 15px;
+    }
+
+    .scale-note{
+        font-size: 13px;
+    }
+
+    #schools{
+        font-size: 15px;
+    }
 }
 
 @media (max-width: 560px) {
@@ -521,6 +850,85 @@ footer {
         grid-template-columns: 1fr;
         gap: 11px;
     }
+
+    .site-footer {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 16px;
+    }
+
+    .footer-legal{
+        margin-left: 0%;
+    }
+
+    .footer-heading {
+        margin-bottom: 7px;
+        
+    }
+}
+
+
+@media (max-width:541px) {
+    /* Dealing with the huper links or Achor tags */
+    ul{
+        display: none;
+        position: fixed;
+        padding-bottom: 15px;
+        padding-top: 90px;
+        box-sizing: border-box;
+        margin-top: 50%;
+        margin-left: 63%;
+        background: rgb(215, 213, 213);
+        backdrop-filter: 0px 0px 10px gray;
+        width: 60%;
+        padding-left: 25px;
+        border-bottom-left-radius: 8px;
+        font-size: medium;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    #schools {
+        margin-left: -1%;
+        background: rgb(215, 213, 213);
+        font-size: medium;
+        color: rgb(39, 37, 37);
+    }
+
+    ul li{
+        margin-bottom: 25px;
+        list-style-type: circle;
+        
+    }
+
+    ul li a{
+        color: rgb(39, 37, 37);
+    }
+
+    #burger-sign{
+        display: block;
+    }
+
+    .Gradewise{
+        font-size: 19px;
+    }
+
+    nav{
+        padding: 8px;
+    }
+
+    .brand{
+        margin-left: 2%;
+    }
+
+    .status-dot{
+        width: 9px;
+        height: 9px;
+    }
+
+    #closebtn{
+    display: block;
+    }
+    
 }
 
 @media (max-width: 365px) {
