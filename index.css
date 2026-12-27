@@ -57,10 +57,13 @@ ul li a:hover{
 
 #closebtn{
     display: none;
-    margin-bottom: 50px;
-    color: red;
-    margin-left: -2%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #17233c;
     cursor: pointer;
+    font-size: 30px;
+    line-height: 1;
 }
 
 
@@ -873,30 +876,37 @@ h2 {
     ul{
         display: none;
         position: fixed;
-        padding-bottom: 15px;
-        padding-top: 90px;
+        z-index: 100;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(72vw, 280px);
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        padding: 20px 24px 28px;
         box-sizing: border-box;
-        margin-top: 50%;
-        margin-left: 63%;
-        background: rgb(215, 213, 213);
-        backdrop-filter: 0px 0px 10px gray;
-        width: 60%;
-        padding-left: 25px;
-        border-bottom-left-radius: 8px;
+        background: #f7f8fb;
+        box-shadow: -12px 0 30px rgba(23, 35, 60, 0.14);
         font-size: medium;
-        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        font-family: 'DM Sans', sans-serif;
+        overflow-y: auto;
+    }
+
+    ul.menu-open {
+        display: block;
     }
 
     #schools {
-        margin-left: -1%;
-        background: rgb(215, 213, 213);
+        margin-left: 0;
+        background: transparent;
         font-size: medium;
         color: rgb(39, 37, 37);
     }
 
     ul li{
-        margin-bottom: 25px;
-        list-style-type: circle;
+        margin: 0;
+        list-style: none;
         
     }
 
@@ -904,8 +914,23 @@ h2 {
         color: rgb(39, 37, 37);
     }
 
+    ul li:not(.close-menu-item) {
+        padding: 10px 0;
+    }
+
+    .close-menu-item {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 28px !important;
+    }
+
     #burger-sign{
         display: block;
+        border: 0;
+        background: transparent;
+        color: #17233c;
+        font-size: 24px;
+        cursor: pointer;
     }
 
     .Gradewise{

@@ -3,13 +3,46 @@ import {createCourseRow} from "./Scripts/courseRow.js";
 import { formatGpa } from "./Utilities/GPA_format.js";
 
 
-document.getElementById('burger-sign').addEventListener('click',()=>{
-   document.querySelector('ul').style.display = 'block'; 
+const mobileMenu = document.querySelector('nav ul');
+const menuButton = document.getElementById('burger-sign');
+const closeMenuButton = document.getElementById('closebtn');
+
+function openMobileMenu() {
+    mobileMenu.classList.add('menu-open');
+    menuButton.setAttribute('aria-expanded', 'true');
+    closeMenuButton.focus();
+}
+
+function closeMobileMenu() {
+    mobileMenu.classList.remove('menu-open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.focus();
+}
+
+menuButton.setAttribute('aria-controls', 'mobile-menu');
+menuButton.setAttribute('aria-expanded', 'false');
+mobileMenu.id = 'mobile-menu';
+
+menuButton.addEventListener('click', openMobileMenu);
+closeMenuButton.addEventListener('click', closeMobileMenu);
+
+mobileMenu.addEventListener('click', event => {
+    if (event.target.closest('a')) {
+        closeMobileMenu();
+    }
 });
 
-document.querySelector('#closebtn').addEventListener('click',()=>{
-    document.querySelector('ul').style.display = 'none'; 
-    
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && window.matchMedia('(max-width: 541px)').matches) {
+        closeMobileMenu();
+    }
+});
+
+window.addEventListener('resize', () => {
+    if (!window.matchMedia('(max-width: 541px)').matches) {
+        mobileMenu.classList.remove('menu-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+    }
 });
 
 
