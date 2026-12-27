@@ -49,6 +49,20 @@ const demo = [
     }
 ]
 
+
+
+const selected = demo.find(e=> e.id == 2029);
+if (!selected) {
+    console.log('Not exit');
+}else{
+    console.log(selected);
+}
+
+    
+
+
+
+
 // document.querySelector('button').addEventListener('click',()=>{
 //     const yearInput = document.querySelector('input');
 
@@ -101,11 +115,11 @@ document.querySelector('button').addEventListener('click',()=>{
     
 });
 
-function getTeam(year){
-    const teamYear = demo.find(e => e.id == year);
+// function getTeam(year){
+//     const teamYear = demo.find(e => e.id == year);
 
-    console.log(teamYear.name);
+//     console.log(teamYear.name);
     
-}
+// }
 
-getTeam(2025);
+// getTeam(2025);

@@ -1,3 +1,7 @@
+import { SchoolDetails } from "./Data/schoolScale.js";
+import {createCourseRow} from "./Scripts/courseRow.js";
+import { formatGpa } from "./Utilities/GPA_format.js";
+
 
 document.getElementById('burger-sign').addEventListener('click',()=>{
    document.querySelector('ul').style.display = 'block'; 
@@ -5,81 +9,8 @@ document.getElementById('burger-sign').addEventListener('click',()=>{
 
 document.querySelector('#closebtn').addEventListener('click',()=>{
     document.querySelector('ul').style.display = 'none'; 
-    // console.log('were');
     
 });
-
-// An Object for all the Schools available
-const SchoolDetails = [
-    {
-        id:'KNUST',
-        GPA_max_range: 7,
-        gradeScale:{
-            'A+': 4.0,
-            'A': 4.0,
-            'A-': 3.7,
-            'B+': 3.3,
-            'B': 3.0,
-            'B-': 2.7,
-            'C+': 2.3,
-            'C': 2.0,
-            'C-': 1.7,
-            'D+': 1.3,
-            'D': 1.0,
-            'D-': 0.7,
-            'F': 0.0
-        }
-    },
-    {
-        id:'ATU',
-        GPA_max_range: 8,
-        gradeScale:{
-            'A+': 4.0,
-            'A': 4.0,
-            'B+': 3.3,
-            'B': 3.0,
-            'C+': 2.3,
-        }
-    },
-    {
-        id:'STU',
-        GPA_max_range: 5,
-        gradeScale:{
-            'A+': 5.0,
-            'A':  4.5,
-            'B+': 4.0,
-            'B':  3.5,
-            'C+': 3.0,
-            'C':  2.5,
-            'D+': 2.0,
-            'D':  1.5,
-            'F':  0.0
-        }
-    },
-    {
-        id:'none',
-        GPA_max_range: 9,
-        gradeScale:{
-            'A+': 5.0,
-            'A':  4.5,
-            'B+': 4.0,
-            'B':  3.5,
-            'C+': 3.0,
-            'C':  2.5,
-            'D+': 2.0,
-            'D':  1.5,
-            'F':  0.0
-        }
-    },
-    {
-        id:'UG',
-        GPA_max_range: 3,
-        gradeScale:{
-            'A+': 4.0,
-
-        }
-    },
-]
 
 
 const select = document.querySelector('#schools')
@@ -103,26 +34,6 @@ function renderService(initialGpaMaxRange, initialGradePoints) {
     let gradePoints = initialGradePoints;
     let nextCourseNumber = 1;
 
-    function createCourseRow() {
-        const row = document.createElement('div');
-        row.className = 'course-row';
-        row.innerHTML = `
-            <input type="text" class="course-name" aria-label="Course name" placeholder="e.g. Critical Thinking">
-            <select class="course-grade" aria-label="Course grade">
-                <option value="">Grade</option>
-                ${Object.keys(gradePoints).map(grade => `<option value="${grade}">${grade}</option>`).join('')}
-            </select>
-            <input class="course-credits" type="number" min="0.01" step="0.01" value="3" placeholder="3" inputmode="decimal" aria-label="Credit hours">
-            <button type="button" class="remove-course" aria-label="Remove course">×</button>
-        `;
-        row.dataset.courseNumber = nextCourseNumber;
-        nextCourseNumber += 1;
-        return row;
-    }
-
-    // console.log(nextCourseNumber);
-
-
     function readCourseData() {
         const courses = [];
         let hasInvalidCredits = false;
@@ -144,6 +55,7 @@ function renderService(initialGpaMaxRange, initialGradePoints) {
 
         return { courses, hasInvalidCredits };
     }
+   
 
     function calculateAverage(courses) {
         const credits = courses.reduce((total, course) => total + course.credits, 0);
@@ -157,10 +69,6 @@ function renderService(initialGpaMaxRange, initialGradePoints) {
         );
 
         return { gpa: qualityPoints / credits, credits };
-    }
-
-    function formatGpa(value) {
-        return value.toFixed(2);
     }
 
     function createPreviousRecordRows() {
@@ -309,7 +217,7 @@ function renderService(initialGpaMaxRange, initialGradePoints) {
     }
 
     document.getElementById('add-course').addEventListener('click', () => {
-         courseList.appendChild(createCourseRow());
+         courseList.appendChild(createCourseRow(gradePoints,nextCourseNumber));
         updateResults();
         courseList.lastElementChild.querySelector('.course-name').focus();
         // console.log(courseList.dataset);
@@ -336,7 +244,7 @@ function renderService(initialGpaMaxRange, initialGradePoints) {
 
     createPreviousRecordRows();
 
-    courseList.appendChild(createCourseRow());
+    courseList.appendChild(createCourseRow(gradePoints,nextCourseNumber));
     updateResults();
 
     return function updateSchool(school) {
@@ -348,7 +256,7 @@ function renderService(initialGpaMaxRange, initialGradePoints) {
         formMessage.textContent = '';
         scaleValue.textContent = GPA_max_range + '.0';
         createPreviousRecordRows();
-        courseList.appendChild(createCourseRow());
+        courseList.appendChild(createCourseRow(gradePoints,nextCourseNumber));
         updateResults();
     };
 }
