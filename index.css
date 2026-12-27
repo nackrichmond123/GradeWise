@@ -18,7 +18,6 @@ nav{
     border: none;
     color: rgb(233, 227, 227);
     font-size: 18px;
-    font-family: fantasy;
     margin-left: -10%;
 }
 
@@ -43,7 +42,6 @@ ul li a{
     text-decoration: none;
     color: rgb(233, 227, 227);
     /* font-weight: bold; */
-    font-family: fantasy;
 }
 
 ul li a:hover{
@@ -884,7 +882,6 @@ h2 {
         padding-left: 25px;
         border-bottom-left-radius: 8px;
         font-size: medium;
-        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     }
 
     #schools {
