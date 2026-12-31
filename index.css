@@ -898,7 +898,7 @@ h2 {
     }
 
     #schools {
-        /* margin-left: 0; */
+        margin-left: -2;
         background: transparent;
         font-size: medium;
         color: rgb(39, 37, 37);
