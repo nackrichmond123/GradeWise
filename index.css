@@ -18,7 +18,6 @@ nav{
     border: none;
     color: rgb(233, 227, 227);
     font-size: 18px;
-    font-family: fantasy;
     margin-left: -10%;
 }
 
@@ -41,7 +40,6 @@ ul li{
 ul li a{
     text-decoration: none;
     color: rgb(233, 227, 227);
-    font-family: fantasy;
 }
 
 ul li a:hover{
@@ -887,8 +885,6 @@ h2 {
         background: #f7f8fb;
         box-shadow: -12px 0 30px rgba(23, 35, 60, 0.14);
         font-size: medium;
-        /* font-family: 'DM Sans', sans-serif; */
-        font-family: fantasy;
         overflow-y: auto;
     }
 
