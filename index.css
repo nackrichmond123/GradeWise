@@ -837,6 +837,11 @@ h2 {
         font-size: 11px;
     }
 
+    .course-row input,
+    .input-with-suffix input {
+        font-size: 16px;
+    }
+
     .remove-course {
         width: 28px;
     }
