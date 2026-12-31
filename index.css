@@ -834,12 +834,12 @@ h2 {
     .course-row input,
     .course-row select {
         padding: 0 7px;
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .course-row input,
     .input-with-suffix input {
-        font-size: 16px;
+        font-size: 11px;
     }
 
     .remove-course {
@@ -898,7 +898,7 @@ h2 {
     }
 
     #schools {
-        margin-left: -2;
+        margin-left: 1;
         background: transparent;
         font-size: medium;
         color: rgb(39, 37, 37);
