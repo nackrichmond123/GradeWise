@@ -32,7 +32,6 @@ ul{
     grid-template-columns: repeat(5,1fr);
     gap: 15px;
     font-size: 18px;
-    /* margin-left: -1%; */
 }
 
 ul li{
@@ -42,7 +41,6 @@ ul li{
 ul li a{
     text-decoration: none;
     color: rgb(233, 227, 227);
-    /* font-weight: bold; */
     font-family: fantasy;
 }
 
@@ -60,9 +58,9 @@ ul li a:hover{
     padding: 0;
     border: 0;
     background: transparent;
-    color: #17233c;
+    color: red;
     cursor: pointer;
-    font-size: 30px;
+    font-size: 32px;
     line-height: 1;
 }
 
@@ -872,7 +870,7 @@ h2 {
 
 
 @media (max-width:541px) {
-    /* Dealing with the huper links or Achor tags */
+    /* Dealing with the haper links or Achor tags */
     ul{
         display: none;
         position: fixed;
@@ -889,7 +887,8 @@ h2 {
         background: #f7f8fb;
         box-shadow: -12px 0 30px rgba(23, 35, 60, 0.14);
         font-size: medium;
-        font-family: 'DM Sans', sans-serif;
+        /* font-family: 'DM Sans', sans-serif; */
+        font-family: fantasy;
         overflow-y: auto;
     }
 
@@ -902,6 +901,10 @@ h2 {
         background: transparent;
         font-size: medium;
         color: rgb(39, 37, 37);
+    }
+
+    #schools option{
+        font-size: 9px;
     }
 
     ul li{
